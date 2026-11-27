@@ -1,4 +1,4 @@
-import { getCourses, saveCourses, nextPage, showToast } from './general.js';
+import { getCourses, saveCourses, showToast } from './general.js';
 import { hydrateIcons } from './icons.js';
 
 hydrateIcons();
@@ -10,13 +10,14 @@ const dupPrompt = document.querySelector('.js-dup-prompt');
 const dupText = document.querySelector('.js-dup-text');
 
 let pendingCourse = null;
+let redirectAfterDup = false;
 
 function updateCountBadge() {
   const count = getCourses().length;
   countBadge.textContent = `${count} ${count === 1 ? 'course' : 'courses'} saved`;
 }
 
-function commitCourse(courseObj) {
+function commitCourse(courseObj, redirectAfter = false) {
   const courses = getCourses();
   courses.push(courseObj);
   saveCourses(courses);
@@ -24,13 +25,20 @@ function commitCourse(courseObj) {
   nameInput.value = '';
   infoInput.value = '';
   pendingCourse = null;
+  redirectAfterDup = false;
   dupPrompt.classList.remove('is-open');
   updateCountBadge();
+
+  if (redirectAfter) {
+    window.location.href = 'home02.html';
+    return;
+  }
+
   showToast(`Added "${courseObj.courseName}"!`, 'success');
   nameInput.focus();
 }
 
-function handleAddAttempt() {
+function handleAddAttempt(redirectAfter = false) {
   const courseName = nameInput.value.trim();
   const note = infoInput.value.trim();
 
@@ -47,24 +55,26 @@ function handleAddAttempt() {
 
   if (duplicate) {
     pendingCourse = { courseName, note, questions: [] };
+    redirectAfterDup = redirectAfter;
     dupText.textContent = `"${courseName}" is already in your courses. Add another copy?`;
     dupPrompt.classList.add('is-open');
     return;
   }
 
-  commitCourse({ courseName, note, questions: [] });
+  commitCourse({ courseName, note, questions: [] }, redirectAfter);
 }
 
-document.querySelector('.js-add1').addEventListener('click', handleAddAttempt);
+document.querySelector('.js-add1').addEventListener('click', () => handleAddAttempt(false));
 
 document.querySelector('.js-dup-confirm').addEventListener('click', () => {
   if (pendingCourse) {
-    commitCourse(pendingCourse);
+    commitCourse(pendingCourse, redirectAfterDup);
   }
 });
 
 document.querySelector('.js-dup-cancel').addEventListener('click', () => {
   pendingCourse = null;
+  redirectAfterDup = false;
   dupPrompt.classList.remove('is-open');
   nameInput.focus();
 });
@@ -79,10 +89,21 @@ nameInput.addEventListener('keydown', (event) => {
 infoInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
     event.preventDefault();
-    handleAddAttempt();
+    handleAddAttempt(false);
   }
 });
 
-nextPage('.js-done', 'home02.html');
+document.querySelector('.js-done').addEventListener('click', () => {
+  const courseName = nameInput.value.trim();
+  const note = infoInput.value.trim();
+
+  if (!courseName && !note) {
+    window.location.href = 'home02.html';
+    return;
+  }
+
+  handleAddAttempt(true);
+});
+
 updateCountBadge();
 nameInput.focus();
