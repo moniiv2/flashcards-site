@@ -1,207 +1,271 @@
-import { getCourse, nextPage } from "./general.js"
+import { getCourse, escapeHtml } from './general.js';
+import { icon, hydrateIcons } from './icons.js';
 
-let flip = ''
+hydrateIcons();
 
-let courseIndex = JSON.parse(new URL(window.location.href).searchParams.get('courseIndex'))
-//console.log(courseIndex)
-let currentCourse = getCourse(courseIndex)
-console.log(currentCourse)
-let courseQuestions = currentCourse.questions
-console.log(courseQuestions)
+const params = new URL(window.location.href).searchParams;
+const rawCourseIndex = params.get('courseIndex');
+const courseIndex = rawCourseIndex !== null && rawCourseIndex !== '' ? Number(rawCourseIndex) : -1;
 
-let questionIndex = new URL(window.location.href).searchParams.get('question-index')
+const rawQuestionIndex = params.get('question-index');
+const hasSingleQuestion =
+  rawQuestionIndex !== null &&
+  rawQuestionIndex !== '' &&
+  rawQuestionIndex !== 'NaN' &&
+  !Number.isNaN(Number(rawQuestionIndex));
+const singleQuestionIndex = hasSingleQuestion ? Number(rawQuestionIndex) : -1;
 
-function getQuestion (questionIndex, courseQuestions) {
-    let matchingQuestion
-    courseQuestions.forEach((question, index) => {
-        if (index === questionIndex) {
-            matchingQuestion = question
-        }
-    })
-    return matchingQuestion
+const backBtn = document.querySelector('.js-back');
+const progressEl = document.querySelector('.js-progress');
+const courseTitleEl = document.querySelector('.js-course-title');
+const sceneEl = document.querySelector('.js-scene');
+const flashcardEl = document.querySelector('.js-flashcard');
+const frontEl = document.querySelector('.js-front');
+const backFaceEl = document.querySelector('.js-back-face');
+
+const currentCourse = getCourse(courseIndex);
+const backHref =
+  Number.isInteger(courseIndex) && courseIndex >= 0
+    ? `learn-courses.html?courseIndex=${courseIndex}`
+    : 'home02.html';
+
+backBtn.addEventListener('click', () => {
+  window.location.href = backHref;
+});
+
+function showErrorState(title, message, href = backHref, label = 'Go Back') {
+  progressEl.textContent = 'Oops';
+  sceneEl.innerHTML = `
+    <div class="done-card">
+      ${icon('face-frown')}
+      <h2>${escapeHtml(title)}</h2>
+      <p>${escapeHtml(message)}</p>
+      <a href="${href}" class="btn">
+        ${icon('arrow-left')}
+        <span>${escapeHtml(label)}</span>
+      </a>
+    </div>
+  `;
 }
-console.log(questionIndex)
-if (questionIndex !== 'NaN') {
-    questionIndex = JSON.parse(questionIndex)
 
-    let questionDisplay
-    let pickedQuestion
-    pickedQuestion = getQuestion(questionIndex, courseQuestions)
-    function flip (currentQ) {
-        questionDisplay = `
-            <style>
-            .flash-q,
-            answer {
-                display: flex;
-                flex-direction: column;
-                min-height: 10%;
-                text-align: center;
-            }
-            .js-display-1 {
-                height: 70%
-            }
-            </style>
-            <h1 class="flash-q">Q: ${currentQ.question}</h1>
-            <p class="answer">
-               A: ${currentQ.answer}
-            </p>
-            <button class="add-q-2">
-                <i></i>
-                Done
-            </button>
-        `
-        return questionDisplay
-    }
-
-    // function flipAnswer(currentQ) {
-    //     answerDisplay = `
-    //         <p class="answer">
-    //             ${currentQ.answer}
-    //         </p>
-    //         <button class="add-q-2">
-    //             <i></i>
-    //             Done
-    //         </button>
-    //     `
-    //     return answerDisplay
-    // }
-
-    document.querySelector('.js-display-1').innerHTML = `${flip(pickedQuestion)}`
-    document.querySelector('.add-q-2').addEventListener('click', () => {
-        window.location.href = `learn-courses.html?courseIndex=${courseIndex}`
-    })
-
-
-} 
- else {
-practice(courseQuestions)
-
-function practice (courseQ) {
-
-let totalNumOfQuestions = courseQ.length 
-//console.log(totalNumOfQuestions)
-let randomIndex = Math.floor(Math.random() * (totalNumOfQuestions + 1)) 
-console.log(randomIndex)
-let currentQuestion 
-
-if (randomIndex === totalNumOfQuestions) {
-    randomIndex--
-    console.log(randomIndex)
-    currentQuestion = getQuestion(randomIndex, courseQ)
+if (!currentCourse) {
+  showErrorState(
+    'Course not found',
+    'We could not find that course in your saved decks.',
+    'home02.html',
+    'Back to Courses'
+  );
+} else if (!Array.isArray(currentCourse.questions) || currentCourse.questions.length === 0) {
+  courseTitleEl.textContent = currentCourse.courseName;
+  showErrorState(
+    'No flashcards yet',
+    'Add at least one question to start practicing this course.',
+    backHref,
+    'Add Questions'
+  );
 } else {
-    console.log(randomIndex)
-    currentQuestion = getQuestion(randomIndex, courseQ)
-}
+  courseTitleEl.textContent = currentCourse.courseName;
+  const allQuestions = currentCourse.questions;
 
-let questionDisplay
-function flipQuestion (currentQ) {
-    questionDisplay = `
-        <h1 class="flash-q">${currentQ.question}</h1>
-        <button id="show">
-            <i class="fa-regular fa-eye" style="padding: 0 0.5rem;"></i>
-        </button>
-    `
-    return questionDisplay
-}
-
-document.querySelector('.js-display-1').innerHTML = flipQuestion(currentQuestion)
-
-let answerDisplay
-function flipAnswer(currentQ) {
-    answerDisplay = `
-        <p class="answer">
-            ${currentQ.answer}
-        </p>
-        <button class="retry js-retry1">
-            <i></i>
-            Try Again
-        </button>
-        <button class="next js-next1">
-            <i></i>
-            Next!
-        </button>
-    `
-    return answerDisplay
-}
-
-//console.log(Math.floor(Math.random() * 17))
-show()
-
-function show () {
-    document.querySelector('#show').addEventListener('click', () => {
-        flip = 'true'
-    
-        document.querySelector('.main').classList.toggle('flipped')
-       
-        setTimeout(() => {
-            document.querySelector('.main').classList.toggle('flipped')
-            document.querySelector('.js-display-1').innerHTML = `${flipAnswer(currentQuestion)}`
-    
-            let retryQuestion 
-            if (flip == 'true') {
-                console.log(flip)
-                retryQuestion = currentQuestion
-                console.log(retryQuestion)
-                document.querySelector('.js-retry1').addEventListener('click', () => {
-                    console.log('retry')
-                    document.querySelector('.js-display-1').innerHTML = `${flipQuestion(retryQuestion)}`
-                    show()
-                })
-            }
-    
-            document.querySelector('.js-next1').addEventListener('click', () => { 
-                //how do you remove a particular element?
-                let remainingQuestions = courseQ.toSpliced(randomIndex, 1)
-                
-                if (remainingQuestions.length !== 0) {
-                   practice(remainingQuestions)
-                   console.log(remainingQuestions)
-                } else {
-                    
-                    document.querySelector('.js-display-1').innerHTML = `
-                        <h1 class="flash-q">You have no more questions to practice!</h1>
-                        <button id="restart">
-                            <i></i>
-                            Restart.
-                        </button>
-                        <button class="add-q-2">
-                            <i></i>
-                            Add more
-                        </button>
-                    `
-                    document.querySelector('#restart').addEventListener('click', () => {
-                        window.location.reload()
-                    })
-    
-                    //nextPage('.add-q.2', `learn-courses.html?courseIndex=${courseIndex}`)
-    
-                    document.querySelector('.add-q-2').addEventListener('click', () => {
-                        window.location.href = `learn-courses.html?courseIndex=${courseIndex}`
-                    })
-                }
-                
-            })
-            
-        }, 800)
-    })
+  if (hasSingleQuestion) {
+    const picked = allQuestions[singleQuestionIndex];
+    if (!picked) {
+      showErrorState('Card not found', 'That question no longer exists in this course.');
+    } else {
+      renderSinglePreview(picked);
     }
+  } else {
+    startPracticeSession(allQuestions);
+  }
 }
 
-}  //ending of else block
+function setFlipped(flipped) {
+  flashcardEl.classList.toggle('is-flipped', flipped);
+}
 
+function renderSinglePreview(card) {
+  progressEl.textContent = `Card ${singleQuestionIndex + 1} of ${currentCourse.questions.length}`;
 
+  frontEl.innerHTML = `
+    <div class="card-face-head">
+      <span class="side-badge">Question</span>
+      <span class="flip-hint">Tap card or press Space to flip</span>
+    </div>
+    <div class="card-content js-flip-area">
+      <h1 class="flash-q">${escapeHtml(card.question)}</h1>
+    </div>
+    <div class="card-actions card-actions--split">
+      <button type="button" class="btn btn-secondary js-done-preview">
+        ${icon('circle-check')}
+        <span>Done</span>
+      </button>
+      <button type="button" class="btn js-show-answer">
+        ${icon('eye')}
+        <span>Show Answer</span>
+      </button>
+    </div>
+  `;
 
+  backFaceEl.innerHTML = `
+    <div class="card-face-head">
+      <span class="side-badge">Answer</span>
+      <span class="flip-hint">Tap card or press Space to flip</span>
+    </div>
+    <div class="card-content js-flip-area">
+      <p class="answer">${escapeHtml(card.answer)}</p>
+    </div>
+    <div class="card-actions card-actions--split">
+      <button type="button" class="btn btn-secondary js-flip-question">
+        ${icon('rotate')}
+        <span>Show Question</span>
+      </button>
+      <button type="button" class="btn js-done-preview">
+        ${icon('circle-check')}
+        <span>Done</span>
+      </button>
+    </div>
+  `;
 
-//now work on try again button
-//what it does is to save the current question and ask it again
-//animations might not be necessary for this one
+  frontEl.querySelector('.js-show-answer').addEventListener('click', () => setFlipped(true));
+  backFaceEl.querySelector('.js-flip-question').addEventListener('click', () => setFlipped(false));
+  frontEl.querySelector('.js-flip-area').addEventListener('click', () => setFlipped(true));
+  backFaceEl.querySelector('.js-flip-area').addEventListener('click', () => setFlipped(false));
 
-//the buttons displayed are not workingggg!
+  document.querySelectorAll('.js-done-preview').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.location.href = backHref;
+    });
+  });
 
-//i need to set a working flag
-//flip isnt working
+  document.addEventListener('keydown', (event) => {
+    if (event.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+      event.preventDefault();
+      setFlipped(!flashcardEl.classList.contains('is-flipped'));
+    }
+  });
+}
 
+function shuffleCards(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
-//work on next button
+function startPracticeSession(questions) {
+  let deck = shuffleCards(questions);
+  let position = 0;
 
-//you have practiced all your questions click here to restart! - button
+  function renderCard() {
+    if (position >= deck.length) {
+      renderComplete();
+      return;
+    }
+
+    const currentQ = deck[position];
+    progressEl.textContent = `Card ${position + 1} of ${deck.length}`;
+    setFlipped(false);
+
+    frontEl.innerHTML = `
+      <div class="card-face-head">
+        <span class="side-badge">Question</span>
+        <span class="flip-hint">Tap card or press Space</span>
+      </div>
+      <div class="card-content js-flip-area">
+        <h1 class="flash-q">${escapeHtml(currentQ.question)}</h1>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn js-show-answer">
+          ${icon('eye')}
+          <span>Show Answer</span>
+        </button>
+      </div>
+    `;
+
+    backFaceEl.innerHTML = `
+      <div class="card-face-head">
+        <span class="side-badge">Answer</span>
+        <span class="flip-hint">Tap card to flip back</span>
+      </div>
+      <div class="card-content js-flip-area">
+        <p class="answer">${escapeHtml(currentQ.answer)}</p>
+      </div>
+      <div class="card-actions card-actions--split">
+        <button type="button" class="btn btn-secondary js-retry1">
+          ${icon('rotate')}
+          <span>Try Again</span>
+        </button>
+        <button type="button" class="btn js-next1">
+          <span>${position + 1 === deck.length ? 'Finish' : 'Next Card'}</span>
+          ${icon('arrow-right')}
+        </button>
+      </div>
+    `;
+
+    frontEl.querySelector('.js-show-answer').addEventListener('click', () => setFlipped(true));
+    frontEl.querySelector('.js-flip-area').addEventListener('click', () => setFlipped(true));
+
+    backFaceEl.querySelector('.js-retry1').addEventListener('click', () => setFlipped(false));
+    backFaceEl.querySelector('.js-flip-area').addEventListener('click', () => setFlipped(false));
+
+    let advancing = false;
+    backFaceEl.querySelector('.js-next1').addEventListener('click', () => {
+      if (advancing) return;
+      advancing = true;
+      position += 1;
+      if (position >= deck.length) {
+        renderComplete();
+      } else {
+        setFlipped(false);
+        setTimeout(renderCard, 260);
+      }
+    });
+  }
+
+  function renderComplete() {
+    progressEl.textContent = `Completed ${deck.length}/${deck.length}`;
+    sceneEl.innerHTML = `
+      <div class="done-card">
+        ${icon('face-smile')}
+        <h2>You practiced all ${deck.length} ${deck.length === 1 ? 'card' : 'cards'}!</h2>
+        <p>Nice work! Ready for another shuffled round or want to add more questions?</p>
+        <div class="card-actions">
+          <button type="button" class="btn btn-secondary js-add-more">
+            ${icon('plus')}
+            <span>Add More Questions</span>
+          </button>
+          <button type="button" class="btn js-restart">
+            ${icon('rotate')}
+            <span>Practice Again</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.querySelector('.js-restart').addEventListener('click', () => {
+      window.location.reload();
+    });
+
+    document.querySelector('.js-add-more').addEventListener('click', () => {
+      window.location.href = backHref;
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (position >= deck.length) return;
+    if (event.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+      event.preventDefault();
+      setFlipped(!flashcardEl.classList.contains('is-flipped'));
+    } else if (event.key === 'ArrowRight' && flashcardEl.classList.contains('is-flipped')) {
+      event.preventDefault();
+      backFaceEl.querySelector('.js-next1')?.click();
+    } else if (event.key.toLowerCase() === 'r' && flashcardEl.classList.contains('is-flipped')) {
+      event.preventDefault();
+      setFlipped(false);
+    }
+  });
+
+  renderCard();
+}

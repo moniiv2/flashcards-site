@@ -1,86 +1,92 @@
-
-let courses = JSON.parse(localStorage.getItem('flash-courses'))
-//console.log(courses)
-
-export function scrollToSection (section) {
-    const displaySection = document.querySelector(section)
-    if(displaySection) {
-        const targetPosition = displaySection.getBoundingClientRect().top + window.pageYOffset
-        const startPosition = window.pageYOffset
-        const distance = targetPosition - startPosition
-        const duration = 2000 // Adjust this value to control the speed (1000ms = 1s)
-        let start = null
-
-        window.requestAnimationFrame(function step(timestamp) {
-            if (!start) start = timestamp
-            const progress = timestamp - start
-            const progressPercentage = Math.min(progress / duration, 1)
-            const ease = progressPercentage * (2 - progressPercentage) // Ease-in-out function
-            window.scrollTo(0, startPosition + distance * ease)
-            if (progress < duration) {
-                window.requestAnimationFrame(step)
-            }
-        })
-    }
+export function getCourses() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('flash-courses'));
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
 }
 
-/*
-export function scrollToSection (section) {
-    
-    if ('scrollBehaviour' in document.documentElement.style == false) {
-        import 'element-scroll-polyfill'
-    }
-        
-
-    const displaySection = document.querySelector(section)
-    if(displaySection) [
-        displaySection.scrollIntoView({
-            behaviour: 'smooth',
-            block: 'center'
-        })
-    ] 
-}
-*/
-
-export function getCourse (courseIndex) {
-    let matchingCourse
-    courses.forEach((course, index) => {
-        if (courseIndex === index)
-           { matchingCourse = course }
-    })
-    return matchingCourse
+export function saveCourses(courses) {
+  localStorage.setItem('flash-courses', JSON.stringify(courses));
 }
 
-/*
-export function saveCourses () {
-    localStorage.setItem('flash-courses', JSON.stringify(courses))
+export function getCourse(courseIndex) {
+  const courses = getCourses();
+  const idx = Number(courseIndex);
+  if (!Number.isInteger(idx) || idx < 0 || idx >= courses.length) {
+    return undefined;
+  }
+  return courses[idx];
 }
-    */
+
+export function scrollToSection(section) {
+  const displaySection = document.querySelector(section);
+  if (displaySection) {
+    displaySection.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+}
 
 export function nextPage(section, ref) {
-    document.querySelector(section).addEventListener('click', () => {
-        window.location.href = ref
-    })
+  const el = document.querySelector(section);
+  if (!el) return;
+  el.addEventListener('click', () => {
+    window.location.href = ref;
+  });
 }
 
-export function nextInput () {
-    const inputs = document.querySelectorAll('input')
-    inputs.forEach((input, index) => {
-        input.addEventListener('keydown', (event) => {
-            if (event.key === "Enter") {
-            event.preventDefault()
-            const nextInput = inputs[index + 1]
-            if (nextInput) {
-                nextInput.focus()
-            }
-            }
-        })
-    })
+export function nextInput() {
+  const inputs = document.querySelectorAll('input');
+  inputs.forEach((input, index) => {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const nextEl = inputs[index + 1];
+        if (nextEl) {
+          nextEl.focus();
+        }
+      }
+    });
+  });
 }
 
-export function del (delIndex, soq) {
-    let newSoq = soq.toSpliced(delIndex, 1)
-    return newSoq
+export function del(delIndex, soq) {
+  const idx = Number(delIndex);
+  return soq.toSpliced(idx, 1);
 }
 
-//add a find funtion...
+export function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+let toastTimer;
+export function showToast(message, variant = 'default') {
+  let toast = document.querySelector('.toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+  }
+
+  toast.className = `toast${variant !== 'default' ? ` toast--${variant}` : ''}`;
+  toast.textContent = message;
+
+  requestAnimationFrame(() => {
+    toast.classList.add('is-visible');
+  });
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 2400);
+}

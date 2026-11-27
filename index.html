@@ -1,98 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <link rel="stylesheet" href="general.css">
-    <link rel="website icon" type="png" href="flash-images/site-logo.jpg">
-    <script src="https://kit.fontawesome.com/dc504b25b1.js" crossorigin="anonymous"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-
-    <!-- <style>
-        .main {
-            display: grid;
-            grid-template-columns: 25% 25% 25% 25%;
-            grid-template-rows: 25% 25% 25% 25%;
-            background-color: lightpink;
-            grid-gap: 10px;
-            height: 100%;
-            width: 100%;
-        }
-        .main div:nth-child(1) {
-            background-color: lightblue;
-            height: 100%;
-            width: 100%;
-        }
-        .main div:nth-child(2) {
-            background-color: lightgreen;
-            height: 100%;
-            width: 100%;
-        }
-        .main div:nth-child(3) {
-            background-color: lightcoral;
-            height: 100%;
-            width: 100%;
-        }
-        .main div:nth-child(4) {
-            background-color: lightgoldenrodyellow;
-            height: 100%;
-            width: 100%;
-        }
-    </style> -->
-
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlashLearn! - Home</title>
+    <link rel="stylesheet" href="general.css" />
+    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
-        body{
-            background-image: url("flash-images/bg-6.jpg");
-        }
-        .main {
-            background-color: #ffefd5;
-        }
-        .add {
-            background-color: lightblue;
-        }
+      body {
+        background-image: url("flash-images/bg-6.jpg");
+      }
+      .main {
+        background-color: #ffefd5;
+      }
+      .add {
+        background-color: lightblue;
+      }
     </style>
-
+  </head>
+  <body>
     <div class="main">
-        <div class="header"><h1>FlashLearn!</h1></div>
-        <div class="body-area">
-            <h3>Hello and Welcome!</h3>
-            <p>Welcome to FlashLearn, your all-in-one flashcard study hub. We believe learning should be accessible and engaging, which is why we've designed a platform that fits your unique study style. Create personalized flashcard sets for any subject, from history and science to languages and more. Study on your commute, during your lunch break, or from the comfort of your home. With FlashLearn, you're in control of your academic journey. Start creating, studying, and mastering today!</p>
-            <div class="instructions-section">
-                <p>Instructions...</p>
-                <p>
-                    <ol>
-                        <li>first, to add a course, click on the plus button in the corner...</li>
-                        <li>
-                            name your course, when you're done adding all your courses...
-                        </li>
-                        <li>
-                            you can click on each course to add related questions you'd love to revise frequently by clicking the 'add questions' button
-                        </li>
-                        <li>
-                            after adding all your questions, let the fun learning begin!
-                        </li>
-                    </ol>
-                </p>
-            </div>
-            <!-- this should take me to add course page i.e the courses html -->
-            <button class="add">
-                <i class="fa-solid fa-plus"></i>
-                
-            </button>
+      <div class="header">
+        <div class="brand-row">
+          <img
+            src="flash-images/site-logo.jpg"
+            alt="FlashLearn logo"
+            class="brand-logo"
+          />
+          <h1>FlashLearn!</h1>
         </div>
+      </div>
+
+      <div class="body-area">
+        <h3>Hello and Welcome!</h3>
+        <p>
+          Welcome to FlashLearn, your all-in-one flashcard study hub. We believe
+          learning should be accessible and engaging, which is why we've
+          designed a platform that fits your unique study style. Create
+          personalized flashcard sets for any subject, from history and science
+          to languages and more. Study on your commute, during your lunch break,
+          or from the comfort of your home. With FlashLearn, you're in control
+          of your academic journey. Start creating, studying, and mastering
+          today!
+        </p>
+
+        <div class="instructions-section">
+          <div class="instructions-title">
+            <span data-icon="lightbulb"></span>
+            <span>How it works...</span>
+          </div>
+          <ol>
+            <li>
+              First, click <strong>Add a Course</strong> below to create your
+              first study subject.
+            </li>
+            <li>
+              Name your course and add an optional note, then add as many
+              courses as you like.
+            </li>
+            <li>
+              Open any course to add questions and answers you want to revise
+              frequently.
+            </li>
+            <li>
+              Hit <strong>Start Practicing</strong> and flip through your cards!
+            </li>
+          </ol>
+        </div>
+
+        <div class="actions-row">
+          <a href="home02.html" class="btn btn-secondary js-view-courses">
+            <span data-icon="layer-group"></span>
+            <span>My Courses</span>
+          </a>
+
+          <button type="button" class="add js-start-add" aria-label="Add a course">
+            <span data-icon="plus"></span>
+            <span>Add a Course</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <script>
-        document.querySelector('.add').addEventListener('click', () => {
-            window.location.href = 'add-courses.html'
-        })
-    </script>
+    <script type="module">
+      import { hydrateIcons } from './icons.js';
+      import { getCourses } from './general.js';
 
-</body>
+      hydrateIcons();
+
+      const courses = getCourses();
+      const viewBtn = document.querySelector('.js-view-courses');
+      if (courses.length > 0 && viewBtn) {
+        viewBtn.querySelector('span:last-child').textContent = `My Courses (${courses.length})`;
+      }
+
+      document.querySelector('.js-start-add').addEventListener('click', () => {
+        window.location.href = 'add-courses.html';
+      });
+    </script>
+  </body>
 </html>

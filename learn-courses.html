@@ -6,91 +6,92 @@
     <title>FlashLearning My Courses!</title>
     <link rel="stylesheet" href="general.css" />
     <link rel="stylesheet" href="learn-courses.css" />
-    <link rel="website icon" type="png" href="flash-images/site-logo.jpg" />
-    <script
-      src="https://kit.fontawesome.com/dc504b25b1.js"
-      crossorigin="anonymous"
-    ></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-  </head>
-  <body>
+    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       body {
-        background-image: url('flash-images/bg-5.jpg');
+        background-image: url("flash-images/bg-5.jpg");
       }
       .main {
         background-color: #e0c4c8;
-      }
-      .header {
-        padding-top: 0;
       }
       .practice,
       .add-q {
         background-color: #e6e6fa;
       }
     </style>
-
-    
-
+  </head>
+  <body>
     <div class="main">
-        <div class="out js-out">
-            <style>
-                .out i {
-                  font-size: 1.5rem;
-                  margin-bottom: 0.3rem;
-                }
-                .out {
-                    padding-top: 1rem;
-                  display: flex;
-                  flex-direction: column;
-                  justify-content: center;
-                }
-              </style>
-            <i class="fa-solid fa-backward"></i>
-          back
-        </div>
-      <div class="header js-header"><h2>Course_Name</h2></div>
-      <p id="quest-intro">Here, you can set specific questions that you would like to practice, and click add! Then your set questions will appear here...</p>
-      <!-- i should be able to add questions oo -->
-      <button class="add-q js-add-q">
-        <i class="fa-solid fa-plus" style="margin-right: 0.2rem"></i>
-        Add questions
-      </button>
-      <!-- the questions should be in LIFO order -->
-      <div class="questions js-questions">
-        <div class="question-container">
-          <p class="question-00"><a href="">what is your name?</a></p>
-          <i class="del">delete</i>
-        </div>
-        <div class="question-container">
-          <p class="question-00"><a href="">what is your name?</a></p>
-          <i class="del">delete</i>
-        </div>
-        <div class="question-container">
-          <p class="question-00"><a href="">what is your name?</a></p>
-          <i class="del">delete</i>
-        </div>
-      </div>
-
-      <div class="add-questions js-add-questions">
-        <h3>Add questions...</h3>
-        <input class="js-question" type="text" placeholder="question?" />
-        <textarea class="js-answer" type="text" placeholder="answer..." rows="1"></textarea>
-          
-        <!-- this would add my question and refresh the page -->
-        <button class="add-q js-addq">
-          <i class="fa-solid fa-plus" style="margin-right: 0.2rem"></i>
-          Add!
+      <div class="top-bar">
+        <button type="button" class="nav-pill js-out">
+          <span data-icon="arrow-left"></span>
+          <span>Back to Courses</span>
         </button>
+        <span class="count-pill js-q-count">0 questions</span>
       </div>
 
-      <!-- this shoud take me to the practising page to show and next question i.e you need a page for this-->
-      <button class="practice js-practice">
-        <i class="fa-solid fa-bolt" style="margin-right: 0.4rem"></i></i>
-        Start Practicing
-      </button>
+      <div class="header js-header">
+        <h2>Course</h2>
+      </div>
+
+      <div class="body-area js-course-body">
+        <div class="intro-row">
+          <p id="quest-intro">
+            Add questions you want to revise frequently, click any question to
+            preview it, or hit <strong>Start Practicing</strong> to shuffle and
+            test yourself!
+          </p>
+          <button type="button" class="btn add-q js-add-q">
+            <span data-icon="plus"></span>
+            <span>Add questions</span>
+          </button>
+        </div>
+
+        <div class="questions js-questions"></div>
+
+        <div class="add-questions js-add-questions">
+          <h3>Add a new flashcard</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="new-question">Question</label>
+            <input
+              id="new-question"
+              class="js-question"
+              type="text"
+              placeholder="Write your question here..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="new-answer">Answer</label>
+            <textarea
+              id="new-answer"
+              class="js-answer"
+              placeholder="Write the answer here..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <button type="button" class="btn add-q js-addq">
+            <span data-icon="plus"></span>
+            <span>Add Card</span>
+          </button>
+        </div>
+
+        <div class="actions-row actions-row--end">
+          <button type="button" class="btn practice js-practice">
+            <span data-icon="bolt"></span>
+            <span>Start Practicing</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <script src="learn-courses.js" type="module"></script>

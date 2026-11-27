@@ -4,87 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flash!</title>
-    <link rel="website icon" type="png" href="flash-images/site-logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
     <link rel="stylesheet" href="general.css" />
     <link rel="stylesheet" href="flash!.css" />
-    <script
-      src="https://kit.fontawesome.com/dc504b25b1.js"
-      crossorigin="anonymous"
-    ></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <style>
       body {
-        display: flex;
-        justify-content: center;
-      }
-      .main {
-        background-image: url(flash-images/bg-7.jpg);
-        background-attachment: fixed;
-        background-repeat: no-repeat;
-        background-size: cover;
-        margin: auto;
-        width: 70%;
-        overflow-y: auto;
-        height: 26rem;
-      }
-
-      @media screen and (min-width: 200px) and (max-width: 380px) {
-        .main {
-          font-size: 14px;
-        }
-        .answer {
-          font-size: 1.2rem;
-        }
-      }
-
-      @media screen and (min-width: 380px) and (max-width: 400px) {
-        .main {
-          font-size: 14px;
-        }
-        .answer {
-          font-size: 1.2rem;
-        }
+        background-image: url("flash-images/bg-6.jpg");
       }
     </style>
   </head>
-
   <body>
-    <div class="main js-main flash-main">
-      <div class="js-display-1">
-        <h1 class="flash-q">Question question?</h1>
-        <button id="show">
-          <i style="padding: 0 0.5rem"></i>
-          Show.
+    <div class="main flash-main js-main">
+      <div class="top-bar">
+        <button type="button" class="nav-pill js-back">
+          <span data-icon="arrow-left"></span>
+          <span>Back to Course</span>
         </button>
+        <span class="count-pill js-progress">FlashLearn</span>
       </div>
-      <!-- <div class="js-display-2" style="display: hidden">
-        <p class="answer">Answer.</p>
-        <button class="retry js-retry">
-          <i></i>
-          Try Again
-        </button>
-        <button class="next js-next">
-          <i></i>
-          Next!
-        </button>
-      </div> -->
+
+      <div class="flash-course-title js-course-title"></div>
+
+      <div class="card-scene js-scene">
+        <div class="flashcard js-flashcard">
+          <div class="card-face card-face--front js-front"></div>
+          <div class="card-face card-face--back js-back-face"></div>
+        </div>
+      </div>
     </div>
 
-    <script src="flash!.js" type="module">
-      // let questionIndex = JSON.parse(
-      //   new URL(window.location.href).searchParams.get('question-index')
-      // );
-      // if (typeof questionIndex !== 'undefined') {
-      //   require('child_process').exec('flash!-2.js');
-      // } else {
-      //   require('child_process').exec('flash!.js');
-      // }
-    </script>
+    <script src="flash!.js" type="module"></script>
   </body>
 </html>

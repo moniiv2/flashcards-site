@@ -6,22 +6,16 @@
     <title>FlashLearn - Welcome Back!</title>
     <link rel="stylesheet" href="general.css" />
     <link rel="stylesheet" href="home02.css" />
-    <link rel="website icon" type="png" href="flash-images/site-logo.jpg" />
-    <script
-      src="https://kit.fontawesome.com/dc504b25b1.js"
-      crossorigin="anonymous"
-    ></script>
+    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-  </head>
-  <body>
     <style>
       body {
-        background-image: url('flash-images/bg-2.jpg');
+        background-image: url("flash-images/bg-2.jpg");
       }
       .main {
         background-color: #faf9f6;
@@ -30,9 +24,28 @@
         background-color: #e6e6fa;
       }
     </style>
-
+  </head>
+  <body>
     <div class="main">
-      <div class="header"><h1>FlashLearn!</h1></div>
+      <div class="top-bar">
+        <a href="index.html" class="nav-pill">
+          <span data-icon="house"></span>
+          <span>Home</span>
+        </a>
+        <span class="count-pill js-total-courses">0 courses</span>
+      </div>
+
+      <div class="header">
+        <div class="brand-row">
+          <img
+            src="flash-images/site-logo.jpg"
+            alt="FlashLearn logo"
+            class="brand-logo"
+          />
+          <h1>FlashLearn!</h1>
+        </div>
+      </div>
+
       <div class="body-area">
         <h3>Welcome Back!</h3>
         <p>
@@ -41,37 +54,18 @@
           you're preparing for a test or just want to expand your knowledge,
           we're here to help you succeed.
         </p>
-        <div class="all-courses">
-          <h3>Here are all your courses!</h3>
-          <div class="courses-list js-courselist">
-            <a href="#">
-              <div class="course-00">
-                <h3>Course 01</h3>
-                <p class="notes">note: you must studyyyy!</p>
-                <i class="del">delete</i>
-              </div>
-            </a>
-            <a href="#">
-              <div class="course-00">
-                <h3>Course 01</h3>
-                <p class="notes">note: you must studyyyy!</p>
-                <i class="del">delete</i>
-              </div>
-            </a>
-            <a href="#">
-              <div class="course-00">
-                <h3>Course 01</h3>
-                <p class="notes">note: you must studyyyy!</p>
-                <i class="del">delete</i>
-              </div>
-            </a>
-          </div>
+
+        <div class="all-courses js-all-courses">
+          <h3 class="section-heading">Here are all your courses!</h3>
+          <div class="courses-list js-courselist"></div>
         </div>
-        <!-- this should take me to courses html to add course -->
-        <button class="add js-add">
-          <i class="fa-solid fa-plus" style="margin-right: 0.5rem"></i>
-          Add more courses
-        </button>
+
+        <div class="actions-row actions-row--end">
+          <button type="button" class="add js-add">
+            <span data-icon="plus"></span>
+            <span>Add more courses</span>
+          </button>
+        </div>
       </div>
     </div>
 

@@ -5,85 +5,127 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FlashLearn - Add Courses</title>
     <link rel="stylesheet" href="general.css" />
-    <link rel="website icon" type="png" href="flash-images/site-logo.jpg" />
-    <script
-      src="https://kit.fontawesome.com/dc504b25b1.js"
-      crossorigin="anonymous"
-    ></script>
+    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-  </head>
-  <body>
     <style>
       body {
-        background-image: url('flash-images/bg-7.jpg');
+        background-image: url("flash-images/bg-7.jpg");
       }
       .main {
         background-color: #ffc4bd;
       }
-      .header {
-      }
       .add {
         background-color: #e6e6fa;
       }
+      .details {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .course-form-card {
+        background-color: rgba(255, 255, 255, 0.72);
+        border: 1.5px solid rgba(34, 34, 34, 0.16);
+        border-radius: 1.2rem;
+        padding: clamp(1rem, 2.5vw, 1.4rem);
+        margin-top: 0.75rem;
+      }
+      .dup-prompt {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        background-color: #fff6db;
+        border: 1.5px solid #222;
+        border-radius: 0.9rem;
+        padding: 0.75rem 1rem;
+        margin-top: 0.75rem;
+        font-size: 0.94rem;
+        font-weight: 600;
+      }
+      .dup-prompt.is-open {
+        display: flex;
+      }
+      .dup-prompt-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .dup-prompt-actions .btn {
+        min-height: 36px;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.88rem;
+      }
     </style>
-
+  </head>
+  <body>
     <div class="main">
-      <!-- <div class="js-done">
-        <style>
-          .js-done i {
-            font-size: 2rem;
-            margin-left: 0.6rem;
-            margin-bottom: 0.3rem;
-          }
-          .js-done {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 1rem;
-          }
-        </style>
+      <div class="top-bar">
+        <a href="index.html" class="nav-pill">
+          <span data-icon="house"></span>
+          <span>Home</span>
+        </a>
+        <span class="count-pill js-course-count">0 courses saved</span>
+      </div>
 
-       
-      </div> -->
-      <div class="header"><h2>Add Your Courses</h2></div>
+      <div class="header">
+        <h2>Add Your Courses</h2>
+      </div>
+
       <div class="details">
         <h3>So, what course are we going to be flash learning?</h3>
-        <div>
-          <ol>
-            <li>
-              <input
-                type="text"
-                placeholder="add coursename here..."
-                id="course-name"
-              />
-            </li>
-            <!-- <li><input type="image" placeholder="add image, if you want." id="course-image"></li> -->
-            <li>
-              <input type="text" placeholder="extra info?" id="course-info" />
-            </li>
-          </ol>
-        </div>
 
-        <div style="display: flex; justify-content: space-between">
-          <buttton class="add js-done">
-            <i
-              class="fa-regular fa-circle-check"
-              style="margin-right: 0.5rem"
-            ></i>
-            Done!
-          </buttton>
-          <!-- this button sholud take me to the welcome back page -->
-          <button class="add js-add1">
-            <i class="fa-solid fa-plus" style="margin-right: 0.5rem"></i>
-            Add!
+        <form class="course-form-card js-course-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="course-name">1. Course Name</label>
+            <input
+              type="text"
+              placeholder="e.g. Biology 101, French Vocab..."
+              id="course-name"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0">
+            <label class="field-label" for="course-info"
+              >2. Extra Info (optional)</label
+            >
+            <input
+              type="text"
+              placeholder="e.g. Midterm chapters 1-4"
+              id="course-info"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="dup-prompt js-dup-prompt" role="alert">
+            <span class="js-dup-text">You already have a course with this name. Add it anyway?</span>
+            <div class="dup-prompt-actions">
+              <button type="button" class="btn btn-secondary js-dup-cancel">
+                Cancel
+              </button>
+              <button type="button" class="btn js-dup-confirm">
+                Add Anyway
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="actions-row">
+          <button type="button" class="add btn-secondary js-done">
+            <span data-icon="circle-check"></span>
+            <span>Done! View Courses</span>
+          </button>
+
+          <button type="button" class="add js-add1">
+            <span data-icon="plus"></span>
+            <span>Add Course</span>
           </button>
         </div>
-        <!-- this button should add only -->
       </div>
     </div>
 
