@@ -1,0 +1,84 @@
+:root {
+  /* === 60% Dominant Surfaces === */
+  --bg-canvas: #f6f4ef;
+  --surface-primary: #ffffff;
+  --surface-subtle: #edeae2;
+  --surface-elevated: #fbfaf7;
+
+  /* === 30% Secondary Brand & Structural Surfaces === */
+  --brand-ink: #16161a;
+  --brand-ink-muted: #52525e;
+  --brand-slate: #262938;
+  --surface-lavender: #e6e1ff;
+  --surface-sage: #dcf4e6;
+  --surface-amber: #fff1c9;
+  --surface-blush: #ffe3dc;
+
+  /* === 10% High-Signal Accent === */
+  --accent-primary: #ff5a36;
+  --accent-hover: #e54622;
+  --accent-soft: #ffece7;
+  --accent-ink: #ffffff;
+
+  /* === Semantic Feedback === */
+  --success: #16794c;
+  --success-bg: #dcf4e6;
+  --warning: #b45309;
+  --warning-bg: #fff1c9;
+  --danger: #c81e1e;
+  --danger-bg: #ffe2e2;
+  --info: #2d4fd8;
+  --info-bg: #e6ebff;
+
+  /* === Typography === */
+  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.35rem;
+  --text-4xl: 3.1rem;
+
+  /* === Spacing Scale === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* === Borders, Radii & Brutalist Shadows === */
+  --border-width: 2px;
+  --border-color: var(--brand-ink);
+  --border-subtle: rgba(22, 22, 26, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 2px 2px 0 var(--brand-ink);
+  --shadow-sm: 3px 3px 0 var(--brand-ink);
+  --shadow-md: 4px 4px 0 var(--brand-ink);
+  --shadow-lg: 6px 6px 0 var(--brand-ink);
+
+  /* === Motion === */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-med: 240ms;
+  --duration-flip: 560ms;
+
+  /* === Layout === */
+  --sidebar-width: 260px;
+  --topbar-height: 68px;
+  --content-max-width: 1360px;
+}

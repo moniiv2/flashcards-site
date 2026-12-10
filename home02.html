@@ -2,73 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FlashLearn - Welcome Back!</title>
-    <link rel="stylesheet" href="general.css" />
-    <link rel="stylesheet" href="home02.css" />
-    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      body {
-        background-image: url("flash-images/bg-2.jpg");
-      }
-      .main {
-        background-color: #faf9f6;
-      }
-      .add {
-        background-color: #e6e6fa;
-      }
-    </style>
+    <meta http-equiv="refresh" content="0; url=library.html?tab=decks" />
+    <title>Redirecting — FlashLearn AI</title>
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
   </head>
-  <body>
-    <div class="main">
-      <div class="top-bar">
-        <a href="index.html" class="nav-pill">
-          <span data-icon="house"></span>
-          <span>Home</span>
-        </a>
-        <span class="count-pill js-total-courses">0 courses</span>
-      </div>
-
-      <div class="header">
-        <div class="brand-row">
-          <img
-            src="flash-images/site-logo.jpg"
-            alt="FlashLearn logo"
-            class="brand-logo"
-          />
-          <h1>FlashLearn!</h1>
-        </div>
-      </div>
-
-      <div class="body-area">
-        <h3>Welcome Back!</h3>
-        <p>
-          We know studying can be tough. That's why we created FlashLearn — a
-          simple and intuitive way to create and learn with flashcards. Whether
-          you're preparing for a test or just want to expand your knowledge,
-          we're here to help you succeed.
-        </p>
-
-        <div class="all-courses js-all-courses">
-          <h3 class="section-heading">Here are all your courses!</h3>
-          <div class="courses-list js-courselist"></div>
-        </div>
-
-        <div class="actions-row actions-row--end">
-          <button type="button" class="add js-add">
-            <span data-icon="plus"></span>
-            <span>Add more courses</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <script src="home02.js" type="module"></script>
+  <body style="padding: 2rem">
+    <p>Redirecting to <a href="library.html?tab=decks">your Study Sets &amp; Courses</a>...</p>
+    <script>window.location.replace('library.html?tab=decks');</script>
   </body>
 </html>

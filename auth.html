@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16161A" />
+    <title>Sign in with Google — FlashLearn AI</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="pwa-icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <style>
+      .auth-layout {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-6);
+      }
+      .auth-grid {
+        width: min(100%, 960px);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="auth-layout">
+      <div class="bento-grid auth-grid">
+        <section class="card bento-span-7">
+          <div class="row-between">
+            <a href="index.html" class="btn btn--ghost btn--sm">
+              <span data-icon="arrow-left"></span>
+              <span>Back to Home</span>
+            </a>
+            <span class="badge">Google OAuth 2.0</span>
+          </div>
+
+          <div class="stack-sm">
+            <h1>Sign in or create your study account</h1>
+            <p class="muted">
+              FlashLearn uses Google Sign-In exclusively — no separate passwords
+              to create or manage.
+            </p>
+          </div>
+
+          <div class="js-auth-state"></div>
+
+          <div class="stack-md js-gsi-section">
+            <div class="js-gsi-slot" style="min-height: 48px"></div>
+
+            <div style="border-top: 1.5px solid var(--border-subtle); padding-top: var(--space-4)" class="stack-sm">
+              <div class="field-label">Want to explore without signing in?</div>
+              <p class="field-hint">
+                Local Study Mode stores your PDFs, flashcards, and quiz scores in
+                this browser only (IndexedDB + localStorage). It is not a
+                cloud-synced account.
+              </p>
+              <div>
+                <button type="button" class="btn js-guest-btn">
+                  <span data-icon="play"></span>
+                  <span>Continue in Local Study Mode</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-md js-signed-in-panel" style="display: none"></div>
+        </section>
+
+        <aside class="card card--ink bento-span-5" style="justify-content: space-between">
+          <div class="stack-md">
+            <div class="row-wrap">
+              <img
+                src="pwa-icons/icon-192.png"
+                alt="FlashLearn AI"
+                style="width: 36px; height: 36px; border-radius: 8px; border: 2px solid #fff"
+              />
+              <span style="font-family: var(--font-display); font-weight: 700">FlashLearn AI</span>
+            </div>
+            <h2>Verified session security</h2>
+            <p style="color: rgba(255,255,255,0.78); font-size: 0.95rem">
+              Your Google ID token is verified server-side before issuing an
+              <code>HttpOnly</code> signed session cookie. Your authentication
+              layer is isolated cleanly behind <code>authService.js</code>.
+            </p>
+          </div>
+
+          <div class="stack-sm">
+            <div class="badge" style="background: #262938; color: #fff; border-color: rgba(255,255,255,0.28); width: fit-content">
+              <span data-icon="shield-halved"></span>
+              <span>No passwords stored</span>
+            </div>
+            <div class="badge" style="background: #262938; color: #fff; border-color: rgba(255,255,255,0.28); width: fit-content">
+              <span data-icon="database"></span>
+              <span>Explicit local vs. account boundaries</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="src/pages/auth.js"></script>
+  </body>
+</html>
