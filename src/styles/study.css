@@ -1,9 +1,22 @@
 /* === Shared Flashcards & Quiz Studio Styles === */
+.study-centered {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
 .study-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: var(--space-5);
   align-items: start;
+}
+
+.study-stage--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 @media (max-width: 1020px) {
@@ -12,19 +25,21 @@
   }
 }
 
+/* === Rock-Solid Neo-Brutalist Flashcard Flip === */
 .flip-scene {
-  perspective: 1400px;
-  min-height: clamp(320px, 48dvh, 460px);
-  display: flex;
+  perspective: 1200px;
+  height: clamp(300px, 46dvh, 410px);
+  width: 100%;
 }
 
 .flip-card {
   position: relative;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform var(--duration-flip) var(--ease-snappy);
+  cursor: pointer;
 }
 
 .flip-card.is-flipped {
@@ -34,6 +49,8 @@
 .flip-face {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
@@ -43,66 +60,89 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   border: var(--border-width) solid var(--brand-ink);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .flip-face--front {
   background-color: var(--surface-primary);
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
 }
 
 .flip-face--back {
   transform: rotateY(180deg);
   background-color: var(--surface-lavender);
+  border-color: var(--brand-ink);
+  z-index: 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.flip-card.is-flipped .flip-face--front {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 1;
+}
+
+.flip-card.is-flipped .flip-face--back {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  z-index: 2;
 }
 
 .flip-card:not(.is-flipped) .flip-face--back {
   pointer-events: none;
 }
 
-.flip-card.is-flipped .flip-face--front {
-  pointer-events: none;
-}
-
 .flip-body {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow-y: auto;
-  padding: var(--space-3) var(--space-2);
-  cursor: pointer;
+  padding: var(--space-2);
   gap: var(--space-4);
 }
 
 .flip-question {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.32;
+  color: var(--brand-ink);
   overflow-wrap: anywhere;
 }
 
 .flip-answer {
-  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.5;
+  color: var(--brand-ink);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .citation-box {
   width: 100%;
+  max-width: 560px;
   text-align: left;
-  padding: 0.75rem 0.95rem;
+  padding: 0.7rem 0.9rem;
   border-radius: var(--radius-md);
-  border: 1.5px solid var(--brand-ink);
-  background-color: rgba(255, 255, 255, 0.86);
+  border: var(--border-width) solid var(--brand-ink);
+  box-shadow: var(--shadow-xs);
+  background-color: var(--surface-primary);
   font-size: 0.85rem;
 }
 
-/* === Quiz Option Cards === */
+/* === Neo-Brutalist Quiz Option Cards === */
 .quiz-options {
   display: grid;
   grid-template-columns: 1fr;
@@ -114,81 +154,85 @@
   align-items: center;
   gap: 0.85rem;
   width: 100%;
-  min-height: 54px;
-  padding: 0.85rem 1rem;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
   border: var(--border-width) solid var(--brand-ink);
+  box-shadow: var(--shadow-xs);
   background-color: var(--surface-primary);
   text-align: left;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--shadow-xs);
-  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease, background-color var(--duration-fast) ease;
 }
 
 .quiz-option:hover:not(:disabled) {
   transform: translate(-1px, -1px);
-  background-color: var(--surface-elevated);
+  box-shadow: 3px 3px 0 var(--brand-ink);
+  background-color: var(--surface-subtle);
 }
 
 .quiz-option.is-selected {
   background-color: var(--surface-lavender);
+  border-color: var(--brand-ink);
   box-shadow: var(--shadow-sm);
 }
 
 .quiz-option.is-correct {
-  background-color: var(--success-bg);
-  border-color: var(--success);
+  background-color: var(--surface-sage);
+  border-color: var(--brand-ink);
 }
 
 .quiz-option.is-wrong {
-  background-color: var(--danger-bg);
-  border-color: var(--danger);
+  background-color: var(--surface-blush);
+  border-color: var(--brand-ink);
 }
 
 .quiz-letter {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--brand-ink);
+  border: var(--border-width) solid var(--brand-ink);
   background-color: var(--surface-subtle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   flex-shrink: 0;
 }
 
 .quiz-option.is-selected .quiz-letter {
-  background-color: var(--brand-ink);
+  background-color: var(--accent-primary);
   color: #fff;
 }
 
 .q-nav-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-  gap: 0.45rem;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 0.4rem;
 }
 
 .q-nav-dot {
-  height: 38px;
+  height: 36px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--brand-ink);
+  border: var(--border-width) solid var(--brand-ink);
   background-color: var(--surface-primary);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   cursor: pointer;
 }
 
 .q-nav-dot.is-current {
   background-color: var(--accent-primary);
   color: #fff;
+  box-shadow: var(--shadow-xs);
 }
 
 .q-nav-dot.is-answered:not(.is-current) {
   background-color: var(--surface-lavender);
+  color: var(--brand-ink);
 }

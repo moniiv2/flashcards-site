@@ -1,37 +1,37 @@
 :root {
-  /* === 60% Dominant Surfaces === */
-  --bg-canvas: #f6f4ef;
+  /* === Neo-Brutalism Surfaces === */
+  --bg-canvas: #fbf9f5;
   --surface-primary: #ffffff;
-  --surface-subtle: #edeae2;
-  --surface-elevated: #fbfaf7;
+  --surface-subtle: #f3efe6;
+  --surface-elevated: #ffffff;
 
-  /* === 30% Secondary Brand & Structural Surfaces === */
+  /* === Bold Ink & Structural Accents === */
   --brand-ink: #16161a;
-  --brand-ink-muted: #52525e;
-  --brand-slate: #262938;
-  --surface-lavender: #e6e1ff;
-  --surface-sage: #dcf4e6;
-  --surface-amber: #fff1c9;
-  --surface-blush: #ffe3dc;
+  --brand-ink-muted: #4b4b56;
+  --brand-slate: #27272e;
+  --surface-lavender: #ebe7ff;
+  --surface-sage: #dcfce7;
+  --surface-amber: #fef3c7;
+  --surface-blush: #ffe4e6;
 
-  /* === 10% High-Signal Accent === */
-  --accent-primary: #ff5a36;
-  --accent-hover: #e54622;
-  --accent-soft: #ffece7;
+  /* === Primary Study Accent === */
+  --accent-primary: #5b4bff;
+  --accent-hover: #4536e8;
+  --accent-soft: #ebe7ff;
   --accent-ink: #ffffff;
 
   /* === Semantic Feedback === */
-  --success: #16794c;
-  --success-bg: #dcf4e6;
+  --success: #047857;
+  --success-bg: #dcfce7;
   --warning: #b45309;
-  --warning-bg: #fff1c9;
-  --danger: #c81e1e;
-  --danger-bg: #ffe2e2;
-  --info: #2d4fd8;
-  --info-bg: #e6ebff;
+  --warning-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-bg: #ffe4e6;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
 
   /* === Typography === */
-  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -39,10 +39,10 @@
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.35rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.35rem;
-  --text-4xl: 3.1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.65rem;
 
   /* === Spacing Scale === */
   --space-1: 0.25rem;
@@ -55,30 +55,30 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* === Borders, Radii & Brutalist Shadows === */
+  /* === Thick Ink Borders & Hard Offset Shadows === */
   --border-width: 2px;
-  --border-color: var(--brand-ink);
-  --border-subtle: rgba(22, 22, 26, 0.16);
+  --border-color: #16161a;
+  --border-subtle: #d6d0c4;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 22px;
+  --radius-xl: 20px;
   --radius-pill: 999px;
 
-  --shadow-xs: 2px 2px 0 var(--brand-ink);
-  --shadow-sm: 3px 3px 0 var(--brand-ink);
-  --shadow-md: 4px 4px 0 var(--brand-ink);
-  --shadow-lg: 6px 6px 0 var(--brand-ink);
+  --shadow-xs: 2px 2px 0 #16161a;
+  --shadow-sm: 4px 4px 0 #16161a;
+  --shadow-md: 6px 6px 0 #16161a;
+  --shadow-lg: 8px 8px 0 #16161a;
 
   /* === Motion === */
-  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 140ms;
-  --duration-med: 240ms;
-  --duration-flip: 560ms;
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-med: 200ms;
+  --duration-flip: 420ms;
 
   /* === Layout === */
-  --sidebar-width: 260px;
-  --topbar-height: 68px;
-  --content-max-width: 1360px;
+  --sidebar-width: 240px;
+  --topbar-height: 62px;
+  --content-max-width: 1120px;
 }

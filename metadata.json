@@ -1,0 +1,8 @@
+{
+  "name": "FlashLearn AI",
+  "description": "AI-powered PDF-grounded flashcard and quiz learning workspace with Google Sign-In.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

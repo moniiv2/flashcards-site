@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#16161A" />
-    <title>Sign in with Google — FlashLearn AI</title>
+    <title>Sign in — FlashLearn</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" href="pwa-icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="src/styles/tokens.css" />
@@ -24,87 +24,46 @@
         justify-content: center;
         padding: var(--space-6);
       }
-      .auth-grid {
-        width: min(100%, 960px);
+      .auth-card {
+        width: min(100%, 450px);
       }
     </style>
   </head>
   <body>
     <main class="auth-layout">
-      <div class="bento-grid auth-grid">
-        <section class="card bento-span-7">
-          <div class="row-between">
-            <a href="index.html" class="btn btn--ghost btn--sm">
-              <span data-icon="arrow-left"></span>
-              <span>Back to Home</span>
-            </a>
-            <span class="badge">Google OAuth 2.0</span>
-          </div>
+      <section class="card auth-card">
+        <div class="row-between">
+          <a href="index.html" class="row-wrap" style="gap: 0.55rem">
+            <img
+              src="pwa-icons/icon-192.png"
+              alt="FlashLearn"
+              style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--brand-ink); box-shadow: 2px 2px 0 var(--brand-ink)"
+            />
+            <span style="font-family: var(--font-display); font-weight: 800; font-size: 1.08rem">FlashLearn</span>
+          </a>
+          <a href="index.html" class="btn btn--sm">
+            <span data-icon="arrow-left"></span>
+            <span>Home</span>
+          </a>
+        </div>
 
-          <div class="stack-sm">
-            <h1>Sign in or create your study account</h1>
-            <p class="muted">
-              FlashLearn uses Google Sign-In exclusively — no separate passwords
-              to create or manage.
-            </p>
-          </div>
+        <div class="stack-sm">
+          <h1 style="font-size: 1.55rem">Sign in to your study space</h1>
+          <p class="muted" style="font-size: 0.94rem">
+            Continue with your Google account to save and study your flashcards and quizzes.
+          </p>
+        </div>
 
-          <div class="js-auth-state"></div>
+        <div class="js-auth-state"></div>
 
-          <div class="stack-md js-gsi-section">
-            <div class="js-gsi-slot" style="min-height: 48px"></div>
+        <div class="stack-md js-gsi-section">
+          <div class="js-gsi-slot" style="min-height: 48px"></div>
+        </div>
 
-            <div style="border-top: 1.5px solid var(--border-subtle); padding-top: var(--space-4)" class="stack-sm">
-              <div class="field-label">Want to explore without signing in?</div>
-              <p class="field-hint">
-                Local Study Mode stores your PDFs, flashcards, and quiz scores in
-                this browser only (IndexedDB + localStorage). It is not a
-                cloud-synced account.
-              </p>
-              <div>
-                <button type="button" class="btn js-guest-btn">
-                  <span data-icon="play"></span>
-                  <span>Continue in Local Study Mode</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="stack-md js-signed-in-panel" style="display: none"></div>
-        </section>
-
-        <aside class="card card--ink bento-span-5" style="justify-content: space-between">
-          <div class="stack-md">
-            <div class="row-wrap">
-              <img
-                src="pwa-icons/icon-192.png"
-                alt="FlashLearn AI"
-                style="width: 36px; height: 36px; border-radius: 8px; border: 2px solid #fff"
-              />
-              <span style="font-family: var(--font-display); font-weight: 700">FlashLearn AI</span>
-            </div>
-            <h2>Verified session security</h2>
-            <p style="color: rgba(255,255,255,0.78); font-size: 0.95rem">
-              Your Google ID token is verified server-side before issuing an
-              <code>HttpOnly</code> signed session cookie. Your authentication
-              layer is isolated cleanly behind <code>authService.js</code>.
-            </p>
-          </div>
-
-          <div class="stack-sm">
-            <div class="badge" style="background: #262938; color: #fff; border-color: rgba(255,255,255,0.28); width: fit-content">
-              <span data-icon="shield-halved"></span>
-              <span>No passwords stored</span>
-            </div>
-            <div class="badge" style="background: #262938; color: #fff; border-color: rgba(255,255,255,0.28); width: fit-content">
-              <span data-icon="database"></span>
-              <span>Explicit local vs. account boundaries</span>
-            </div>
-          </div>
-        </aside>
-      </div>
+        <div class="stack-md js-signed-in-panel" style="display: none"></div>
+      </section>
     </main>
 
-    <script type="module" src="src/pages/auth.js"></script>
+    <script type="module" src="src/pages/auth.ts"></script>
   </body>
 </html>
