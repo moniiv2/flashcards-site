@@ -1,0 +1,361 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isOptString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptInt(data, key, minVal, maxVal) {
+      return !(key in data) || (data[key] is int && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        isOptString(data, 'photoURL', 500) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudyDocument(data, userId, docId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'title', 'fileName', 'fileSize',
+          'pageCount', 'chunkCount', 'totalChars', 'summaryExcerpt', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'title', 'fileName', 'fileSize',
+          'pageCount', 'chunkCount', 'totalChars', 'summaryExcerpt', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == docId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200 &&
+        data.fileSize is int && data.fileSize >= 1 && data.fileSize <= 52428800 &&
+        data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 1000 &&
+        data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 200 &&
+        data.totalChars is int && data.totalChars >= 0 && data.totalChars <= 5000000 &&
+        data.summaryExcerpt is string && data.summaryExcerpt.size() <= 1000 &&
+        data.status in ['ready', 'error'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDocumentChunk(data, userId, docId, chunkId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'documentId', 'chunkIndex', 'startPage', 'endPage', 'text', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'documentId', 'chunkIndex', 'startPage', 'endPage', 'text', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == chunkId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.documentId) &&
+        data.documentId == docId &&
+        data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 500 &&
+        data.startPage is int && data.startPage >= 1 && data.startPage <= 1000 &&
+        data.endPage is int && data.endPage >= data.startPage && data.endPage <= 1000 &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 30000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidStudyDeck(data, userId, deckId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'courseName', 'note', 'sourceType', 'cardCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'courseName', 'note', 'sourceType',
+          'sourceDocumentId', 'sourceDocumentTitle', 'cardCount', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == deckId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        data.courseName is string && data.courseName.size() >= 1 && data.courseName.size() <= 140 &&
+        data.note is string && data.note.size() <= 500 &&
+        data.sourceType in ['manual', 'ai_topic', 'pdf'] &&
+        isOptString(data, 'sourceDocumentId', 128) &&
+        isOptString(data, 'sourceDocumentTitle', 160) &&
+        data.cardCount is int && data.cardCount >= 0 && data.cardCount <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFlashcardItem(data, userId, deckId, cardId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'deckId', 'question', 'answer', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'deckId', 'question', 'answer',
+          'sourcePage', 'sourceExcerpt', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == cardId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.deckId) &&
+        data.deckId == deckId &&
+        data.question is string && data.question.size() >= 1 && data.question.size() <= 600 &&
+        data.answer is string && data.answer.size() >= 1 && data.answer.size() <= 2000 &&
+        isOptInt(data, 'sourcePage', 1, 1000) &&
+        isOptString(data, 'sourceExcerpt', 500) &&
+        data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudyQuiz(data, userId, quizId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'title', 'sourceType', 'questionCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'title', 'sourceType', 'sourceDeckId',
+          'sourceDocumentId', 'sourceDocumentTitle', 'questionCount', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == quizId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.sourceType in ['deck', 'pdf', 'ai_topic'] &&
+        isOptString(data, 'sourceDeckId', 128) &&
+        isOptString(data, 'sourceDocumentId', 128) &&
+        isOptString(data, 'sourceDocumentTitle', 160) &&
+        data.questionCount is int && data.questionCount >= 1 && data.questionCount <= 30 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidQuizQuestion(data, userId, quizId, questionId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'quizId', 'orderIndex', 'question',
+          'optionA', 'optionB', 'optionC', 'optionD',
+          'correctIndex', 'explanation', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'quizId', 'orderIndex', 'question',
+          'optionA', 'optionB', 'optionC', 'optionD',
+          'correctIndex', 'explanation', 'sourcePage', 'sourceExcerpt', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == questionId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.quizId) &&
+        data.quizId == quizId &&
+        data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 50 &&
+        data.question is string && data.question.size() >= 1 && data.question.size() <= 600 &&
+        data.optionA is string && data.optionA.size() >= 1 && data.optionA.size() <= 300 &&
+        data.optionB is string && data.optionB.size() >= 1 && data.optionB.size() <= 300 &&
+        data.optionC is string && data.optionC.size() >= 1 && data.optionC.size() <= 300 &&
+        data.optionD is string && data.optionD.size() >= 1 && data.optionD.size() <= 300 &&
+        data.correctIndex is int && data.correctIndex >= 0 && data.correctIndex <= 3 &&
+        data.explanation is string && data.explanation.size() >= 1 && data.explanation.size() <= 800 &&
+        isOptInt(data, 'sourcePage', 1, 1000) &&
+        isOptString(data, 'sourceExcerpt', 500) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidQuizAttempt(data, userId, attemptId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'quizId', 'quizTitle', 'totalQuestions',
+          'correctCount', 'scorePercent', 'selectedIndices', 'completedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'quizId', 'quizTitle', 'totalQuestions',
+          'correctCount', 'scorePercent', 'selectedIndices', 'completedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == attemptId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.quizId) &&
+        data.quizTitle is string && data.quizTitle.size() >= 1 && data.quizTitle.size() <= 160 &&
+        data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 30 &&
+        data.correctCount is int && data.correctCount >= 0 && data.correctCount <= data.totalQuestions &&
+        data.scorePercent is int && data.scorePercent >= 0 && data.scorePercent <= 100 &&
+        data.selectedIndices is list &&
+        data.selectedIndices.size() == data.totalQuestions &&
+        data.selectedIndices.size() <= 30 &&
+        data.selectedIndices[0] is int &&
+        data.completedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+
+      match /documents/{documentId} {
+        allow get: if isValidId(userId) && isValidId(documentId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(documentId) &&
+          isOwner(userId) &&
+          isValidStudyDocument(incoming(), userId, documentId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(documentId) &&
+          isOwner(userId) &&
+          isValidStudyDocument(incoming(), userId, documentId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'status', 'updatedAt']) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(documentId) && isOwner(userId);
+
+        match /chunks/{chunkId} {
+          allow get: if isValidId(userId) && isValidId(documentId) && isValidId(chunkId) && isOwner(userId);
+          allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId) && isValidId(documentId) && isValidId(chunkId) &&
+            isOwner(userId) &&
+            isValidDocumentChunk(incoming(), userId, documentId, chunkId) &&
+            incoming().createdAt == request.time &&
+            existsAfter(/databases/$(database)/documents/users/$(userId)/documents/$(documentId));
+          allow update: if false;
+          allow delete: if isValidId(userId) && isValidId(documentId) && isValidId(chunkId) && isOwner(userId);
+        }
+      }
+
+      match /decks/{deckId} {
+        allow get: if isValidId(userId) && isValidId(deckId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(deckId) &&
+          isOwner(userId) &&
+          isValidStudyDeck(incoming(), userId, deckId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(deckId) &&
+          isOwner(userId) &&
+          isValidStudyDeck(incoming(), userId, deckId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['courseName', 'note', 'cardCount', 'updatedAt']) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(deckId) && isOwner(userId);
+
+        match /cards/{cardId} {
+          allow get: if isValidId(userId) && isValidId(deckId) && isValidId(cardId) && isOwner(userId);
+          allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId) && isValidId(deckId) && isValidId(cardId) &&
+            isOwner(userId) &&
+            isValidFlashcardItem(incoming(), userId, deckId, cardId) &&
+            incoming().createdAt == request.time &&
+            incoming().updatedAt == request.time &&
+            existsAfter(/databases/$(database)/documents/users/$(userId)/decks/$(deckId));
+          allow update: if isValidId(userId) && isValidId(deckId) && isValidId(cardId) &&
+            isOwner(userId) &&
+            isValidFlashcardItem(incoming(), userId, deckId, cardId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['question', 'answer', 'orderIndex', 'updatedAt']) &&
+            incoming().id == existing().id &&
+            incoming().ownerId == existing().ownerId &&
+            incoming().deckId == existing().deckId &&
+            incoming().createdAt == existing().createdAt &&
+            incoming().updatedAt == request.time &&
+            exists(/databases/$(database)/documents/users/$(userId)/decks/$(deckId));
+          allow delete: if isValidId(userId) && isValidId(deckId) && isValidId(cardId) && isOwner(userId);
+        }
+      }
+
+      match /quizzes/{quizId} {
+        allow get: if isValidId(userId) && isValidId(quizId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(quizId) &&
+          isOwner(userId) &&
+          isValidStudyQuiz(incoming(), userId, quizId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(quizId) &&
+          isOwner(userId) &&
+          isValidStudyQuiz(incoming(), userId, quizId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt']) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(quizId) && isOwner(userId);
+
+        match /questions/{questionId} {
+          allow get: if isValidId(userId) && isValidId(quizId) && isValidId(questionId) && isOwner(userId);
+          allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId) && isValidId(quizId) && isValidId(questionId) &&
+            isOwner(userId) &&
+            isValidQuizQuestion(incoming(), userId, quizId, questionId) &&
+            incoming().createdAt == request.time &&
+            existsAfter(/databases/$(database)/documents/users/$(userId)/quizzes/$(quizId));
+          allow update: if false;
+          allow delete: if isValidId(userId) && isValidId(quizId) && isValidId(questionId) && isOwner(userId);
+        }
+      }
+
+      match /attempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(attemptId) &&
+          isOwner(userId) &&
+          isValidQuizAttempt(incoming(), userId, attemptId) &&
+          incoming().completedAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+      }
+    }
+  }
+}

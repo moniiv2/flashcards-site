@@ -1,0 +1,8 @@
+{
+  "name": "FlashLearn!",
+  "description": "AI-powered flashcard and quiz learning platform with PDF study guides, spaced study decks, and Google authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
