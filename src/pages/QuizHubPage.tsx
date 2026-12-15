@@ -73,8 +73,12 @@ export const QuizHubPage: React.FC<QuizHubPageProps> = ({ quizId, onNavigate }) 
       setAttempts(loadedAttempts);
       setDecks(loadedDecks);
       setDocuments(loadedDocs);
-      if (loadedDocs.length > 0 && !selectedDocId) setSelectedDocId(loadedDocs[0].id);
-      if (loadedDecks.length > 0 && !selectedDeckId) setSelectedDeckId(loadedDecks[0].id);
+      if (loadedDocs.length > 0) {
+        setSelectedDocId((prev) => prev || loadedDocs[0].id);
+      }
+      if (loadedDecks.length > 0) {
+        setSelectedDeckId((prev) => prev || loadedDecks[0].id);
+      }
       if (loadedDocs.length === 0 && loadedDecks.length > 0) setSourceKind('deck');
       else if (loadedDocs.length === 0 && loadedDecks.length === 0) setSourceKind('topic');
     } catch (err) {
@@ -82,7 +86,7 @@ export const QuizHubPage: React.FC<QuizHubPageProps> = ({ quizId, onNavigate }) 
     } finally {
       setHubLoading(false);
     }
-  }, [user, selectedDocId, selectedDeckId, showToast]);
+  }, [user, showToast]);
 
   const loadPlayer = useCallback(async () => {
     if (!user || !quizId) return;

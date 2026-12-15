@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { AppRoute, FlashcardItem, StudyDeck } from '../types.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useToast } from '../context/ToastContext.tsx';
@@ -35,6 +35,15 @@ export const FlashcardsPage: React.FC<FlashcardsPageProps> = ({
   const [completed, setCompleted] = useState<boolean>(false);
   const [shuffled, setShuffled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const navTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (navTimerRef.current !== null) {
+        window.clearTimeout(navTimerRef.current);
+      }
+    };
+  }, []);
 
   const loadStudyDeck = useCallback(async () => {
     if (!user || !deckId) {
@@ -76,22 +85,30 @@ export const FlashcardsPage: React.FC<FlashcardsPageProps> = ({
 
   const handleNext = useCallback(() => {
     if (studyCards.length === 0) return;
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+    }
     if (position + 1 >= studyCards.length) {
       setCompleted(true);
       setFlipped(false);
       return;
     }
     setFlipped(false);
-    window.setTimeout(() => {
+    navTimerRef.current = window.setTimeout(() => {
+      navTimerRef.current = null;
       setPosition((prev) => Math.min(studyCards.length - 1, prev + 1));
     }, 140);
   }, [position, studyCards.length]);
 
   const handlePrev = useCallback(() => {
     if (position <= 0) return;
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+    }
     setCompleted(false);
     setFlipped(false);
-    window.setTimeout(() => {
+    navTimerRef.current = window.setTimeout(() => {
+      navTimerRef.current = null;
       setPosition((prev) => Math.max(0, prev - 1));
     }, 140);
   }, [position]);

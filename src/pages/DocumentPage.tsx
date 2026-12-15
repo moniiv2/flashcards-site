@@ -80,7 +80,7 @@ export const DocumentPage: React.FC<DocumentPageProps> = ({ docId, onNavigate })
 
   useEffect(() => {
     if (!pdfBuffer || !canvasRef.current || !documentMeta) return;
-    void renderPdfPageToCanvas(pdfBuffer, previewPage, canvasRef.current);
+    void renderPdfPageToCanvas(pdfBuffer, previewPage, canvasRef.current).catch(() => {});
   }, [pdfBuffer, previewPage, documentMeta]);
 
   const handleGenerate = async () => {
@@ -150,10 +150,14 @@ export const DocumentPage: React.FC<DocumentPageProps> = ({ docId, onNavigate })
 
   const handleDelete = async () => {
     if (!user || !documentMeta) return;
-    await deleteUserDocument(user.uid, documentMeta.id);
-    await deleteCachedPdfBlob(documentMeta.id);
-    showToast(`Deleted "${documentMeta.title}"`);
-    onNavigate('/library');
+    try {
+      await deleteUserDocument(user.uid, documentMeta.id);
+      await deleteCachedPdfBlob(documentMeta.id);
+      showToast(`Deleted "${documentMeta.title}"`);
+      onNavigate('/library');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to delete document.', 'warn');
+    }
   };
 
   if (loading) {

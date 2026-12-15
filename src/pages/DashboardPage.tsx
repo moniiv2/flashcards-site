@@ -71,7 +71,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
             Manage your flashcard courses, uploaded PDFs, and AI-powered practice quizzes.
           </p>
         </div>
-        <div className="header-actions">
+        <div className="header-actions dashboard-header-actions">
           <button
             type="button"
             className="btn btn-secondary"
@@ -142,10 +142,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                   Create a manual flashcard deck, generate one from a topic, or upload a PDF
                   document to get started.
                 </p>
-                <div className="card-actions">
+                <div className="card-actions courses-empty-actions">
                   <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-secondary btn-compact-soft"
                     onClick={() => onNavigate('/library')}
                   >
                     <Icon name="file-pdf" />
@@ -153,7 +153,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                   </button>
                   <button
                     type="button"
-                    className="add"
+                    className="add btn-compact-soft"
                     onClick={() => onNavigate('/add-course')}
                   >
                     <Icon name="plus" />
