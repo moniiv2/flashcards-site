@@ -3,149 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#16161A" />
-    <title>FlashLearn AI — PDF Flashcards &amp; Quizzes</title>
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" type="image/png" href="pwa-icons/icon-192.png" />
+    <title>FlashLearn! - Home</title>
+    <link rel="stylesheet" href="general.css" />
+    <link rel="icon" type="image/jpeg" href="flash-images/site-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="src/styles/tokens.css" />
-    <link rel="stylesheet" href="src/styles/base.css" />
-    <link rel="stylesheet" href="src/styles/components.css" />
+
     <style>
-      .landing-wrap {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: var(--space-5) var(--space-6) var(--space-12);
+      body {
+        background-image: url("flash-images/bg-6.jpg");
       }
-      .landing-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-8);
-        padding: var(--space-3) var(--space-5);
-        background: var(--surface-primary);
-        border: var(--border-width) solid var(--brand-ink);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-sm);
+      .main {
+        background-color: #ffefd5;
       }
-      .landing-links {
-        display: flex;
-        align-items: center;
-        gap: var(--space-6);
-        font-size: 0.94rem;
-        font-weight: 600;
-        color: var(--brand-ink-muted);
-      }
-      .landing-links a:hover {
-        color: var(--brand-ink);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-thickness: 2px;
-      }
-      .hero-box {
-        padding: var(--space-8);
-        background: var(--surface-lavender);
-        border: var(--border-width) solid var(--brand-ink);
-        border-radius: var(--radius-xl);
-        box-shadow: var(--shadow-md);
-      }
-      .hero-title {
-        font-size: clamp(2.1rem, 4.2vw, 3.25rem);
-        line-height: 1.06;
-        max-width: 18ch;
-      }
-      .steps-row {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--space-5);
-      }
-      @media (max-width: 780px) {
-        .landing-wrap {
-          padding: var(--space-4) var(--space-4) var(--space-8);
-        }
-        .landing-links {
-          display: none;
-        }
-        .hero-box {
-          padding: var(--space-6);
-        }
-        .steps-row {
-          grid-template-columns: 1fr;
-          gap: var(--space-4);
-        }
+      .add {
+        background-color: lightblue;
       }
     </style>
   </head>
   <body>
-    <div class="landing-wrap stack-lg">
-      <header class="landing-nav">
-        <a href="index.html" class="row-wrap" style="gap: 0.6rem; flex-shrink: 0">
+    <div class="main">
+      <div class="header">
+        <div class="brand-row">
           <img
-            src="pwa-icons/icon-192.png"
+            src="flash-images/site-logo.jpg"
             alt="FlashLearn logo"
-            style="width: 32px; height: 32px; border-radius: 8px; border: 2px solid var(--brand-ink); box-shadow: 2px 2px 0 var(--brand-ink)"
+            class="brand-logo"
           />
-          <span style="font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; white-space: nowrap">FlashLearn</span>
-        </a>
-
-        <nav class="landing-links" aria-label="Primary">
-          <a href="flashcards.html" style="white-space: nowrap">Flashcards</a>
-          <a href="quiz.html" style="white-space: nowrap">Quizzes</a>
-          <a href="library.html" style="white-space: nowrap">Library</a>
-          <a href="dashboard.html" style="white-space: nowrap">Dashboard</a>
-        </nav>
-
-        <div class="row-wrap" style="flex-shrink: 0">
-          <button type="button" class="btn btn--sm js-landing-install" style="display: none">
-            <span data-icon="download"></span>
-            <span>Install</span>
-          </button>
-          <a href="auth.html" class="btn btn--primary btn--sm js-nav-cta">
-            <span data-icon="user"></span>
-            <span>Sign in with Google</span>
-          </a>
+          <h1>FlashLearn!</h1>
         </div>
-      </header>
+      </div>
 
-      <main class="stack-lg">
-        <section class="hero-box stack-md">
-          <h1 class="hero-title">
-            Turn any PDF into flashcards and quizzes in seconds.
-          </h1>
-          <p class="muted" style="font-size: 1.08rem; max-width: 56ch">
-            Upload your lecture notes or textbook chapters. FlashLearn extracts the text, builds cited flashcards and practice quizzes, and lets you study anywhere.
-          </p>
-          <div class="js-landing-auth" style="padding-top: 0.25rem"></div>
-        </section>
+      <div class="body-area">
+        <h3>Hello and Welcome!</h3>
+        <p>
+          Welcome to FlashLearn, your all-in-one flashcard study hub. We believe
+          learning should be accessible and engaging, which is why we've
+          designed a platform that fits your unique study style. Create
+          personalized flashcard sets for any subject, from history and science
+          to languages and more. Study on your commute, during your lunch break,
+          or from the comfort of your home. With FlashLearn, you're in control
+          of your academic journey. Start creating, studying, and mastering
+          today!
+        </p>
 
-        <section class="steps-row" aria-label="How it works">
-          <article class="card card--sage">
-            <h3>1. Upload a PDF</h3>
-            <p class="muted" style="font-size: 0.94rem">
-              Drop any text-based PDF. Pages stay stored locally in your browser.
-            </p>
-          </article>
-          <article class="card card--amber">
-            <h3>2. Generate or create</h3>
-            <p class="muted" style="font-size: 0.94rem">
-              Build cards manually or generate flashcards and quizzes directly from your pages.
-            </p>
-          </article>
-          <article class="card">
-            <h3>3. Study and review</h3>
-            <p class="muted" style="font-size: 0.94rem">
-              Flip cards, flag tricky concepts, and check answers against exact PDF pages.
-            </p>
-          </article>
-        </section>
-      </main>
+        <div class="instructions-section">
+          <div class="instructions-title">
+            <span data-icon="lightbulb"></span>
+            <span>How it works...</span>
+          </div>
+          <ol>
+            <li>
+              First, click <strong>Add a Course</strong> below to create your
+              first study subject.
+            </li>
+            <li>
+              Name your course and add an optional note, then add as many
+              courses as you like.
+            </li>
+            <li>
+              Open any course to add questions and answers you want to revise
+              frequently.
+            </li>
+            <li>
+              Hit <strong>Start Practicing</strong> and flip through your cards!
+            </li>
+          </ol>
+        </div>
+
+        <div class="actions-row">
+          <a href="home02.html" class="btn btn-secondary js-view-courses">
+            <span data-icon="layer-group"></span>
+            <span>My Courses</span>
+          </a>
+
+          <button type="button" class="add js-start-add" aria-label="Add a course">
+            <span data-icon="plus"></span>
+            <span>Add a Course</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <script type="module" src="src/pages/landing.ts"></script>
+    <script type="module">
+      import { hydrateIcons } from './icons.js';
+      import { getCourses } from './general.js';
+
+      hydrateIcons();
+
+      const courses = getCourses();
+      const viewBtn = document.querySelector('.js-view-courses');
+      if (courses.length > 0 && viewBtn) {
+        viewBtn.querySelector('span:last-child').textContent = `My Courses (${courses.length})`;
+      }
+
+      document.querySelector('.js-start-add').addEventListener('click', () => {
+        window.location.href = 'add-courses.html';
+      });
+    </script>
   </body>
 </html>
