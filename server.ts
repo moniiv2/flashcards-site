@@ -22,7 +22,16 @@ async function createServer(): Promise<void> {
 
   app.post('/api/generate', handleGenerateRequest);
 
-  app.get('/firebase-applet-config.json', (_req, res) => {
+  app.get('/firebase-applet-config.json', (req, res, next) => {
+    const isViteTransformRequest =
+      'import' in req.query ||
+      'raw' in req.query ||
+      'url' in req.query ||
+      'inline' in req.query;
+    if (!IS_PRODUCTION && isViteTransformRequest) {
+      next();
+      return;
+    }
     const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
     if (!fs.existsSync(cfgPath)) {
       res.status(404).json({ error: 'Firebase configuration not found.' });
