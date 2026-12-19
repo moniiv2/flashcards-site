@@ -38,8 +38,9 @@ function mapFirebaseAuthError(error: unknown): { message: string; cancelled: boo
       };
     }
     if (code === 'auth/unauthorized-domain') {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
       return {
-        message: 'This domain is not authorized for Google OAuth in Firebase yet.',
+        message: `The domain "${host}" is not authorized for Google Sign-In in Firebase Authentication yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`,
         cancelled: false
       };
     }
